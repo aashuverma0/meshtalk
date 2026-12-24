@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Verification — ChitChat PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="stylesheet" href="/css/policy-style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9136501192089035" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="policy-container">
+    <header class="policy-header">
+      <a href="/" class="brand-group">
+        <img src="/assets/icon.png" alt="ChitChat" class="brand-logo">
+        <div>
+          <div class="brand-name">chitchat</div>
+          <div class="brand-sub">Design by Rupesh Verma</div>
+        </div>
+      </a>
+      <a href="/" class="back-btn">Home</a>
+    </header>
+
+    <!-- 1. Checking / Verifying State -->
+    <div id="loadingBox" class="policy-card" style="text-align: center; padding: 48px 24px; max-width: 520px; margin: 0 auto;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; border: 3px solid rgba(124, 58, 237, 0.2); border-top-color: #7C3AED; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; animation: spin 1s linear infinite;">
+      </div>
+      <h1 style="font-size: 24px; margin-bottom: 8px;">Verifying Payment...</h1>
+      <p style="color: #94A3B8; font-size: 14px; margin: 0 auto; line-height: 1.6;">
+        Connecting to ChitChat bank gateway servers to confirm transaction authorization.
+      </p>
+    </div>
+
+    <!-- 2. Verified Success Box (Displayed ONLY after backend confirms payment) -->
+    <div id="successBox" class="policy-card" style="display: none; text-align: center; padding: 48px 24px; max-width: 520px; margin: 0 auto;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); border: 2px solid #10B981; color: #10B981; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 20px; box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);">
+        ✓
+      </div>
+
+      <h1 style="font-size: 26px; margin-bottom: 8px;">Payment Verified!</h1>
+      <p style="color: #94A3B8; font-size: 14px; margin: 0 auto 24px;">
+        Your Instamojo payment has been securely confirmed. ChitChat PRO is now unlocked!
+      </p>
+
+      <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card); border-radius: 16px; padding: 18px; margin-bottom: 24px; text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--text-sub); font-weight: 700;">Instamojo Payment ID</div>
+            <div id="displayPaymentId" style="font-size: 14px; font-weight: 800; color: #FFF; font-family: monospace; margin-top: 3px;">—</div>
+          </div>
+          <div style="font-size: 11px; color: #10B981; background: rgba(16, 185, 129, 0.12); padding: 4px 10px; border-radius: 99px; font-weight: 800;">
+            ✓ Bank Verified (Credit)
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px;">
+          <div style="font-size: 12px; color: var(--text-muted);">Subscriber Device ID:</div>
+          <div id="displayUserId" style="font-size: 12px; font-family: monospace; color: #C4B5FD; font-weight: 700;">—</div>
+        </div>
+      </div>
+
+      <a id="openAppBtn" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #10B981, #059669); color: #FFF; font-weight: 900; font-size: 15px; text-decoration: none; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); transition: transform 0.2s;">
+        <span>Return to ChitChat App & Unlock PRO</span>
+        <span>🚀</span>
+      </a>
+
+      <div style="margin-top: 20px; font-size: 12px; color: var(--text-sub);">
+        Opening app automatically... If not redirected, tap the button above.
+      </div>
+    </div>
+
+    <!-- 3. Payment Pending / Incomplete Box -->
+    <div id="pendingBox" class="policy-card" style="display: none; text-align: center; padding: 48px 24px; max-width: 520px; margin: 0 auto;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); border: 2px solid #F59E0B; color: #F59E0B; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 20px;">
+        !
+      </div>
+
+      <h1 style="font-size: 24px; margin-bottom: 8px;">Payment Verification Pending</h1>
+      <p id="pendingMessage" style="color: #94A3B8; font-size: 14px; margin: 0 auto 24px; line-height: 1.6;">
+        We could not instantly confirm the transaction with the bank gateway. If your UPI or card was debited, your subscription will activate automatically in a few moments.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button onclick="verifyPaymentWithServer(true)" style="width: 100%; padding: 14px; border-radius: 14px; background: rgba(124, 58, 237, 0.15); border: 1px solid #7C3AED; color: #C4B5FD; font-weight: 800; font-size: 14px; cursor: pointer;">
+          ↻ Check Verification Again
+        </button>
+
+        <a id="pendingReturnBtn" href="chitchat://" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); color: #FFF; font-weight: 700; font-size: 14px; text-decoration: none;">
+          Back to ChitChat App
+        </a>
+
+        <a href="/pay.html" style="font-size: 12px; color: var(--text-sub); margin-top: 6px; text-decoration: none;">
+          Need to try payment again? Return to Checkout →
+        </a>
+      </div>
+    </div>
+
+    <footer class="policy-footer">
+      © 2026 ChitChat · Design by Rupesh Verma · All transactions secured by RBI-authorized banking gateway
+    </footer>
+  </div>
+
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const paymentId = params.get('payment_id') || '';
+    const paymentRequestId = params.get('payment_request_id') || params.get('payment_id') || '';
+    const paymentStatus = params.get('payment_status') || params.get('status') || '';
+    const userId = params.get('user_id') || params.get('deviceId') || sessionStorage.getItem('chitchat_last_user') || localStorage.getItem('chitchat_user_id') || '';
+
+    let checkAttempts = 0;
+    const MAX_ATTEMPTS = 5;
+
+    async function verifyPaymentWithServer(isManualRetry = false) {
+      if (!isManualRetry) {
+        document.getElementById('loadingBox').style.display = 'block';
+        document.getElementById('successBox').style.display = 'none';
+        document.getElementById('pendingBox').style.display = 'none';
+      }
+
+      try {
+        // STEP 1: Call server verification endpoint
+        const res = await fetch('/api/verify-instamojo-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            user_id: userId,
+            payment_id: paymentId,
+            payment_request_id: paymentRequestId
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.verified && data.subscription?.isPro) {
+          // Confirmed Pro via server-side verification!
+          showSuccess(data.subscription);
+          return;
+        }
+
+        // Also check direct subscription status endpoint
+        if (userId) {
+          const statusRes = await fetch('/api/subscription-status?user_id=' + encodeURIComponent(userId));
+          const statusData = await statusRes.json();
+          if (statusRes.ok && statusData.subscription?.isPro) {
+            showSuccess(statusData.subscription);
+            return;
+          }
+        }
+
+        // If not yet confirmed and within retry count, poll again
+        checkAttempts++;
+        if (checkAttempts < MAX_ATTEMPTS) {
+          setTimeout(() => verifyPaymentWithServer(false), 2000);
+        } else {
+          showPending('No completed payment was confirmed by server. If you completed payment, your app will automatically unlock once the webhook finishes syncing.');
+        }
+      } catch (err) {
+        console.error('Verification error:', err);
+        checkAttempts++;
+        if (checkAttempts < MAX_ATTEMPTS) {
+          setTimeout(() => verifyPaymentWithServer(false), 2500);
+        } else {
+          showPending('Network connection error while contacting verification server. Please retry or open the app directly.');
+        }
+      }
+    }
+
+    function showSuccess(subscription) {
+      document.getElementById('loadingBox').style.display = 'none';
+      document.getElementById('pendingBox').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+
+      const confirmedPaymentId = subscription.paymentId || paymentId || 'VERIFIED';
+      document.getElementById('displayPaymentId').innerText = confirmedPaymentId;
+      document.getElementById('displayUserId').innerText = subscription.userId || userId;
+
+      // Deep link to Flutter app
+      const deepLink = 'chitchat://payment-success?user_id=' + encodeURIComponent(userId) +
+                       '&payment_id=' + encodeURIComponent(confirmedPaymentId) +
+                       '&payment_status=Credit';
+
+      const openAppBtn = document.getElementById('openAppBtn');
+      openAppBtn.href = deepLink;
+
+      // Auto-trigger deep link after 1200ms
+      setTimeout(() => {
+        window.location.href = deepLink;
+      }, 1200);
+    }
+
+    function showPending(msg) {
+      document.getElementById('loadingBox').style.display = 'none';
+      document.getElementById('successBox').style.display = 'none';
+      document.getElementById('pendingBox').style.display = 'block';
+      if (msg) {
+        document.getElementById('pendingMessage').innerText = msg;
+      }
+      if (userId) {
+        document.getElementById('pendingReturnBtn').href = 'chitchat://sync?user_id=' + encodeURIComponent(userId);
+      }
+    }
+
+    // Start verification immediately on load
+    verifyPaymentWithServer(false);
+  </script>
+</body>
+</html>

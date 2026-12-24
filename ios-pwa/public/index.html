@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://quge5.com/88/tag.min.js" data-zone="277085" async data-cfasync="false"></script>
+  <meta charset="UTF-8">
+  <title>ChitChat — Zero Internet Mesh for iPhone</title>
+  <meta name="description" content="ChitChat is an offline decentralized mesh messenger for iPhone & iOS. Chat and transfer files without internet. Design by Rupesh Verma.">
+  
+  <!-- iOS Viewport with Safe Area Fit -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- Apple iOS PWA Standalone Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ChitChat">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  
+  <!-- Web App Manifest & Theme -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0A0A0F">
+  <link rel="icon" type="image/png" href="/icons/favicon.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/ios-style.css">
+</head>
+<body>
+  <div id="app-frame">
+    
+    <!-- iOS Dynamic Island & Notch Safe Navigation Header -->
+    <header class="ios-header">
+      <div class="ios-brand-group">
+        <div class="ios-brand-row">
+          <span id="logo-title" class="ios-logo-title">chitchat</span>
+          <span class="ios-mesh-pill">
+            <span class="ios-mesh-dot"></span> P2P MESH
+          </span>
+        </div>
+        <div class="ios-brand-sub">Design by Rupesh Verma · iOS PWA</div>
+      </div>
+
+      <div class="ios-header-actions">
+        <!-- Live Online Counter Pill -->
+        <div id="header-online-pill" class="ios-online-pill" title="Live Users Connected in Mesh">
+          <span class="ios-mesh-dot"></span>
+          <span id="online-counter-text">1 Online</span>
+        </div>
+
+        <!-- User Display Name Badge (Clickable to Edit Name) -->
+        <div id="header-user-badge" class="ios-user-badge" title="Tap to change your name">
+          <span>👤</span>
+          <span id="header-display-name">Enter Name</span>
+        </div>
+
+        <!-- PWA Install Button -->
+        <div id="pwa-install-badge" class="ios-pwa-badge" title="Add to iPhone Home Screen">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          <span>Install</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- iOS Cupertino Segmented Control Tab Switcher -->
+    <div class="ios-segmented-tabs">
+      <div class="ios-segment-wrap">
+        <button id="tab-room" class="ios-tab-btn active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+          </svg>
+          <span>Room</span>
+        </button>
+        <button id="tab-private" class="ios-tab-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Private</span>
+        </button>
+        <button id="tab-peers" class="ios-tab-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>
+          </svg>
+          <span>Radar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Real-time Mesh Radar Strip -->
+    <div class="ios-radar-strip">
+      <div class="ios-radar-status">
+        <div class="ios-radar-pulse"></div>
+        <span id="peer-count-text">Direct peer-to-peer · zero internet</span>
+      </div>
+      <div class="ios-radar-tags">
+        <span class="ios-mini-tag">7 Hops</span>
+        <span class="ios-mini-tag">AES-256</span>
+      </div>
+    </div>
+
+    <!-- Chat Message Stream -->
+    <main id="chat-timeline" class="ios-chat-timeline"></main>
+
+    <!-- iOS Bottom Composer (Home Swipe Indicator Safe) -->
+    <footer class="ios-composer-bar">
+      <input type="file" id="file-input" style="display: none;" accept="image/*,video/*,*/*">
+      <button id="attach-btn" class="ios-attach-btn" title="Send Photo or File">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+
+      <div class="ios-input-wrap">
+        <input type="text" id="msg-input" class="ios-input-field" placeholder="Message nearby..." autocomplete="off">
+      </div>
+
+      <button id="ptt-btn" class="ios-ptt-btn" title="Push-to-Talk Walkie Talkie">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </button>
+
+      <button id="send-btn" class="ios-send-btn" title="Send Message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+        </svg>
+      </button>
+    </footer>
+
+    <!-- Name Entry Modal (Prompts immediately if name not set or when tapping user badge) -->
+    <div id="name-modal-overlay" class="ios-modal-overlay hidden">
+      <div class="ios-modal-card">
+        <div class="ios-modal-icon-wrap">
+          <div class="ios-modal-icon">👤</div>
+        </div>
+        <h3 class="ios-modal-title">Enter Your Name</h3>
+        <p class="ios-modal-desc">
+          Set your display name so other real users in the mesh can discover you and chat with you in real time.
+        </p>
+        <div class="ios-modal-input-group">
+          <input 
+            type="text" 
+            id="name-input-field" 
+            class="ios-name-input" 
+            placeholder="Your Name (e.g. Rahul, Alex)..." 
+            maxlength="24" 
+            autocomplete="name" 
+          />
+        </div>
+        <button id="submit-name-btn" class="ios-primary-btn" style="margin-top: 14px;">
+          Join Live Mesh Network →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/ios-haptics.js"></script>
+  <script src="/js/ios-pwa-prompt.js"></script>
+  <script src="/js/crypto-engine.js"></script>
+  <script src="/js/mesh-engine.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

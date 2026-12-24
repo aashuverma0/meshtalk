@@ -1,0 +1,224 @@
+:root {
+  --bg-main: #07060d;
+  --bg-surface: #0e0c1b;
+  --bg-card: rgba(20, 18, 33, 0.75);
+  --border-card: rgba(255, 255, 255, 0.09);
+  --violet: #7C3AED;
+  --indigo: #6366F1;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --text-main: #FFFFFF;
+  --text-muted: #94A3B8;
+  --text-sub: #64748B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 24px 16px 60px;
+}
+
+.policy-container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.policy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-card);
+  margin-bottom: 32px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #FFF, #C4B5FD);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--amber);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-card);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  color: #FFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.policy-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #FFFFFF, #E0E7FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.last-updated {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 28px 0 10px;
+  color: #E2E8F0;
+  border-left: 3px solid var(--violet);
+  padding-left: 10px;
+}
+
+p, li {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+ul {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+strong {
+  color: #FFFFFF;
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.contact-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.contact-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  letter-spacing: 0.5px;
+}
+
+.contact-val {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 4px;
+}
+
+.contact-val a {
+  color: #A78BFA;
+  text-decoration: none;
+}
+
+.contact-val a:hover {
+  text-decoration: underline;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pricing-card.featured {
+  border-color: rgba(124, 58, 237, 0.6);
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.15), rgba(99, 102, 241, 0.05));
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.15);
+}
+
+.plan-name {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--violet);
+  letter-spacing: 0.5px;
+}
+
+.plan-price {
+  font-size: 36px;
+  font-weight: 900;
+  color: #FFF;
+  margin: 6px 0 16px;
+}
+
+.policy-footer {
+  text-align: center;
+  margin-top: 36px;
+  font-size: 12px;
+  color: var(--text-sub);
+}

@@ -1,0 +1,87 @@
+name: meshtalk
+description: Offline chat and file sharing over Bluetooth and Wi-Fi. No internet needed.
+publish_to: none
+version: 1.2.0+2
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The whole networking stack. Google's Nearby Connections handles Bluetooth
+  # AND Wi-Fi Direct internally, picks the faster one, and falls back on its
+  # own. This is why there is no native code in this project.
+  nearby_connections: ^4.2.0
+
+  # Asks for the Android 12+ Bluetooth permissions properly.
+  permission_handler: ^11.3.1
+
+  # Local chat history. Plain SQL, no code generation step.
+  sqflite: ^2.3.3
+  path: ^1.9.0
+  path_provider: ^2.1.3
+
+  # Remembers this device's ID and name between launches.
+  shared_preferences: ^2.2.3
+  crypto: ^3.0.3
+  encrypt: ^5.0.3
+
+  # Picking photos and files to send.
+  file_picker: ^8.0.6
+  image_picker: ^1.1.2
+  # Needed to switch on Android's real photo picker. Without it image_picker
+  # falls back to ACTION_GET_CONTENT, which opens in multi-select mode and does
+  # nothing until you find the Done button.
+  image_picker_android: ^0.8.12
+  image_picker_platform_interface: ^2.10.0
+
+  # Low-latency PCM playback for push-to-talk. audioplayers is file-based and
+  # cannot play a live stream.
+  flutter_pcm_sound: ^3.1.6
+
+  # Playing back a video somebody sent.
+  video_player: ^2.9.2
+
+  # Telling you somebody wants to talk while you are looking at something else.
+  flutter_local_notifications: ^18.0.1
+
+  # Keeps the mesh alive when chitchat is not the app on screen. Android stops
+  # a backgrounded app's radios within seconds otherwise, and nothing arrives.
+  flutter_foreground_task: ^8.10.4
+
+  # Voice notes: one package records, the other plays back.
+  # 5.x resolves to a record_linux that no longer matches its own platform
+  # interface, and Flutter compiles every platform's Dart even for an
+  # Android-only build, so the desktop mismatch breaks the app.
+  record: ^7.1.1
+  audioplayers: ^6.1.0
+
+  # Open links and checkout
+  url_launcher: ^6.3.0
+  google_mobile_ads: ^9.1.0
+  startapp_sdk: ^1.0.1
+  app_links: ^7.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Fonts ship inside the app. An offline chat app that has to reach Google to
+  # draw its own text would be a contradiction, so nothing is fetched at runtime.
+  # These are variable fonts — weights come from fontVariations in theme.dart.
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf
+    - family: Jakarta
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono.ttf

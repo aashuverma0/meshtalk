@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Verification — ChitChat PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="stylesheet" href="/css/policy-style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9136501192089035" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="policy-container">
+    <header class="policy-header">
+      <a href="/" class="brand-group">
+        <img src="/assets/icon.png" alt="ChitChat" class="brand-logo">
+        <div>
+          <div class="brand-name">chitchat</div>
+          <div class="brand-sub">Design by Rupesh Verma</div>
+        </div>
+      </a>
+      <a href="/" class="back-btn">Home</a>
+    </header>
+
+    <!-- Verified Success Box -->
+    <div id="successBox" class="policy-card" style="display: none; text-align: center; padding: 48px 24px; max-width: 520px; margin: 0 auto;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); border: 2px solid #10B981; color: #10B981; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 20px; box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);">
+        ✓
+      </div>
+
+      <h1 style="font-size: 26px; margin-bottom: 8px;">Payment Verified!</h1>
+      <p style="color: #94A3B8; font-size: 14px; margin: 0 auto 24px;">
+        Your Instamojo payment has been confirmed. ChitChat PRO is now ready.
+      </p>
+
+      <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card); border-radius: 16px; padding: 18px; margin-bottom: 28px; text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--text-sub); font-weight: 700;">Instamojo Payment ID</div>
+            <div id="displayPaymentId" style="font-size: 15px; font-weight: 800; color: #FFF; font-family: monospace; margin-top: 3px;">VERIFYING...</div>
+          </div>
+          <div style="font-size: 11px; color: #10B981; background: rgba(16, 185, 129, 0.12); padding: 4px 10px; border-radius: 99px; font-weight: 800;">
+            ✓ Paid (Credit)
+          </div>
+        </div>
+      </div>
+
+      <a id="openAppBtn" href="#" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #10B981, #059669); color: #FFF; font-weight: 900; font-size: 15px; text-decoration: none; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35); transition: transform 0.2s;">
+        <span>Return to ChitChat App & Unlock PRO</span>
+        <span>🚀</span>
+      </a>
+
+      <div style="margin-top: 20px; font-size: 12px; color: var(--text-sub);">
+        Opening app automatically... If not redirected, tap the button above.
+      </div>
+    </div>
+
+    <!-- Payment Pending / Incomplete Box -->
+    <div id="pendingBox" class="policy-card" style="display: none; text-align: center; padding: 48px 24px; max-width: 520px; margin: 0 auto;">
+      <div style="width: 76px; height: 76px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); border: 2px solid #F59E0B; color: #F59E0B; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 20px;">
+        !
+      </div>
+
+      <h1 style="font-size: 24px; margin-bottom: 8px;">No Completed Payment Found</h1>
+      <p style="color: #94A3B8; font-size: 14px; margin: 0 auto 24px; line-height: 1.6;">
+        No verified transaction was received from Instamojo. Please complete payment on the checkout page to unlock PRO features.
+      </p>
+
+      <a href="/pay.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #FFF; font-weight: 800; font-size: 15px; text-decoration: none;">
+        <span>Go to Checkout Page</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <footer class="policy-footer">
+      © 2026 ChitChat · Design by Rupesh Verma · All transactions secured by RBI-authorized banking gateway
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const paymentId = params.get('payment_id') || params.get('payment_request_id');
+    const status = params.get('payment_status');
+
+    // Only allow real Instamojo payments (must have payment_id and status=Credit)
+    const isRealPayment = paymentId &&
+      !paymentId.startsWith('TXN_') &&
+      status &&
+      (status.toLowerCase() === 'credit' || status.toLowerCase() === 'success');
+
+    if (isRealPayment) {
+      document.getElementById('successBox').style.display = 'block';
+      document.getElementById('displayPaymentId').innerText = paymentId;
+
+      const deepLink = 'chitchat://payment-success?payment_id=' + encodeURIComponent(paymentId) + '&payment_status=' + encodeURIComponent(status);
+      document.getElementById('openAppBtn').href = deepLink;
+
+      // Auto-redirect to app after 600ms
+      setTimeout(function() {
+        window.location.href = deepLink;
+      }, 600);
+    } else {
+      document.getElementById('pendingBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

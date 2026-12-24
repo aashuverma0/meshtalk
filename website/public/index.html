@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <script src="https://quge5.com/88/tag.min.js" data-zone="277085" async data-cfasync="false"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ChitChat — Direct peer-to-peer · zero internet | Design by Rupesh Verma</title>
+  <meta name="description" content="ChitChat is a zero-internet decentralized mesh messenger for Android and Web. Real-time P2P chat, fast file transfer, walkie-talkie, and encrypted channels.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9136501192089035"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Animated Mesh Particle Background Canvas -->
+  <canvas id="meshCanvas"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Header Navbar -->
+    <header class="top-navbar">
+      <a href="#" class="brand-box">
+        <img src="assets/icon.png" alt="ChitChat Logo" class="brand-icon">
+        <div>
+          <div class="brand-title">chitchat</div>
+          <div class="brand-sub">Design by Rupesh Verma</div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="clay-btn icon-only" title="Toggle Dark/Light Mode">🌙</button>
+        <a href="#liveApp" class="clay-btn" style="display:none; @media(min-width:768px){display:inline-flex;}">Open Web App</a>
+        <a href="https://pub-082b49ca637841b09b469f8cd098b5b7.r2.dev/ChitChat.apk" class="clay-btn primary" download="ChitChat.apk">
+          <span>⬇️</span> Download APK
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Hero Showcase -->
+    <section class="hero-section">
+      <div class="hero-pill">
+        <span class="dot"></span> P2P MESH NETWORK · ZERO INTERNET
+      </div>
+      <h1 class="hero-title">
+        Speak Directly to People Nearby.<br>
+        <span>No Servers. Zero Cloud. Pure Mesh.</span>
+      </h1>
+      <p class="hero-desc">
+        ChitChat turns your phone and browser into a decentralized mesh node. Connect through Bluetooth, Local Wi-Fi, and WebRTC with end-to-end encryption, ultra-fast file transfer, and instant push-to-talk walkie-talkie.
+      </p>
+
+      <!-- Download Cards -->
+      <div class="download-card-container">
+        <div class="download-card">
+          <span class="download-badge">OFFICIAL RELEASE v1.0.0 · CLOUDFLARE R2</span>
+          <div class="download-header">
+            <img src="assets/icon.png" alt="ChitChat APK" class="download-icon">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">ChitChat for Android</h2>
+              <p style="font-size: 13px; color: var(--text-muted);">Direct High-Speed APK via Cloudflare R2 · Safe & Verified</p>
+            </div>
+          </div>
+
+          <a href="https://pub-082b49ca637841b09b469f8cd098b5b7.r2.dev/ChitChat.apk" class="download-btn-big" download="ChitChat.apk">
+            <span style="font-size: 20px;">⚡</span> Download ChitChat.apk (58.5 MB)
+          </a>
+
+          <div class="apk-specs">
+            <span>📦 Version 1.0.0</span>
+            <span>📱 Android 8.0+ (Oreo to Android 15)</span>
+            <span>🔒 AES-256 Encrypted</span>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-box" id="qrBox"></div>
+          <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">Scan on Mobile</div>
+          <div style="font-size: 11px; color: var(--text-dim);">Point camera to download APK directly</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive ChitChat Web App -->
+    <section class="web-app-section" id="liveApp">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="font-size: 26px; font-weight: 900; letter-spacing: -0.5px;">Live Browser Web Mesh</h2>
+        <p style="font-size: 13.5px; color: var(--text-muted);">This live client communicates directly with other tabs and devices on your local network.</p>
+      </div>
+
+      <div class="web-app-frame">
+        <!-- Frame Header -->
+        <div class="frame-header">
+          <div class="mesh-status-indicator">
+            <span class="hero-pill" style="margin-bottom: 0; padding: 4px 10px; font-size: 11px;" id="statusPill">
+              <span class="dot"></span> <span id="peerCount">0 in range</span>
+            </span>
+            <span id="activeChatTitle" style="font-size: 14px; font-weight: 800; margin-left: 8px;">#mesh (Public Room)</span>
+          </div>
+
+          <div class="mesh-tabs">
+            <button class="tab-btn active" id="tabRoom">🌐 Room</button>
+            <button class="tab-btn" id="tabPrivate">🔒 Private</button>
+            <button class="tab-btn" id="tabGroups">👥 Groups</button>
+          </div>
+        </div>
+
+        <!-- Sub-bar -->
+        <div class="frame-subbar">
+          <div style="display: flex; gap: 8px;">
+            <span class="subbar-pill" id="lockPill" title="Room Passcode Lock">🔓 Public Mesh</span>
+            <span class="subbar-pill" title="Geohash Channel">📍 Geohash Local</span>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <span class="subbar-pill" style="opacity: 0.8;">⚡ TTL 7 Hops</span>
+          </div>
+        </div>
+
+        <!-- Walkie Talkie Active Banner -->
+        <div class="walkie-bar" id="walkieBar" style="display: none;">
+          <span>🔴 TRANSMITTING LIVE VOICE ON MESH...</span>
+          <span style="font-size: 11px;">Release button to stop</span>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer">
+          <!-- Initial Welcome Bubble -->
+          <div class="message-bubble peer">
+            <div class="bubble-sender">ChitChat Mesh System</div>
+            <div>Welcome to ChitChat Web Mesh! You are connected to the decentralized local network. Send a message, share photos, record voice notes, or type <code>/lock &lt;password&gt;</code> to encrypt this room.</div>
+            <div class="bubble-meta">
+              <span>Just now</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composer Bar -->
+        <div class="frame-composer">
+          <button class="clay-btn icon-only" id="attachBtn" title="Attach Media or eCash">+</button>
+          <input type="file" id="filePicker" style="display: none;">
+
+          <input type="text" class="composer-input" id="msgInput" placeholder="Message everyone nearby (or type /lock <pass>)..." autocomplete="off">
+
+          <button class="clay-btn icon-only" id="voiceBtn" title="Record Voice Note">🎙️</button>
+          <button class="clay-btn" id="walkieBtn" title="Hold to talk live (Walkie-Talkie)">📻 PTT</button>
+          <button class="clay-btn primary icon-only" id="sendBtn" title="Send Message">➤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Showcase -->
+    <section class="features-grid">
+      <div class="feature-tile">
+        <div class="feature-icon-circle">📡</div>
+        <h3>Zero Internet P2P Mesh</h3>
+        <p>No Wi-Fi router or cellular tower needed. Messages hop securely across nearby devices up to 7 hops with gossip loop prevention.</p>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-icon-circle">🚀</div>
+        <h3>Turbo 80 MB/s Fast Transfer</h3>
+        <p>Parallel multi-stream TCP socket engine transfers high-resolution photos, 4K videos, and large zip archives in seconds.</p>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-icon-circle">🔒</div>
+        <h3>Military-Grade Encryption</h3>
+        <p>End-to-end AES-256 encryption with 10,000-round PBKDF2 key derivation protects private threads and locked rooms.</p>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-icon-circle">🎙️</div>
+        <h3>Voice Notes & Walkie-Talkie</h3>
+        <p>Half-duplex Push-to-Talk audio streaming and AAC voice notes with waveform playback for clear zero-latency voice talk.</p>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-icon-circle">⚡</div>
+        <h3>Offline Cashu eCash</h3>
+        <p>Decentralized bearer eCash vouchers for offline micropayments and tips directly over the radio mesh.</p>
+      </div>
+
+      <div class="feature-tile">
+        <div class="feature-icon-circle">🚨</div>
+        <h3>Emergency Panic Shredder</h3>
+        <p>Type <code>/panic</code> or <code>/shred</code> to instantly zero-out all local messages, cryptographic keys, and cached media with zero traces.</p>
+      </div>
+    </section>
+
+    <!-- Modals -->
+
+    <!-- Consent Modal -->
+    <div class="modal-overlay" id="consentModal">
+      <div class="modal-box">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Private Chat Request</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+          <strong id="consentPeerName" style="color: var(--text-main);">Someone</strong> wants to open a direct private chat with you. Messages will be direct and end-to-end encrypted.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button class="clay-btn" id="consentDeclineBtn">Decline</button>
+          <button class="clay-btn primary" id="consentAllowBtn">Accept & Open</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cashu eCash Modal -->
+    <div class="modal-overlay" id="cashuModal">
+      <div class="modal-box">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 6px; color: var(--gold);">⚡ Send Cashu eCash</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Generate an offline bearer voucher token to transfer Satoshis over the mesh.</p>
+
+        <label style="font-size: 12px; font-weight: 700; color: var(--text-dim);">AMOUNT (SATOSHIS)</label>
+        <input type="number" id="cashuAmountInput" class="composer-input" value="21" style="width: 100%; margin: 6px 0 14px;">
+
+        <label style="font-size: 12px; font-weight: 700; color: var(--text-dim);">MEMO / NOTE</label>
+        <input type="text" id="cashuMemoInput" class="composer-input" placeholder="P2P Mesh Tip" style="width: 100%; margin: 6px 0 20px;">
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button class="clay-btn" onclick="closeActiveModal('cashuModal')">Cancel</button>
+          <button class="clay-btn gold" id="sendCashuBtn">⚡ Send Voucher</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p style="font-weight: 800; font-size: 15px; margin-bottom: 6px;">chitchat · Design by Rupesh Verma</p>
+      <p>Direct peer-to-peer · Zero internet · Completely decentralized open mesh</p>
+      <p style="margin-top: 10px; opacity: 0.6;">ChitChat Android APK v1.0.0 & Web Mesh Client</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/crypto-engine.js"></script>
+  <script src="js/mesh-engine.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.warn('[ChitChat] Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "young-queen-1d3c",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-03",
+  "routes": [
+    {
+      "pattern": "chitchatpro.buzz",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "DOWNLOADS",
+      "bucket_name": "chitchat-downloads"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "meshtalk_db",
+      "database_id": "eac3462f-b912-4aaa-9f97-63031c98e38c"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MATCHMAKER",
+        "class_name": "Matchmaker"
+      },
+      {
+        "name": "ROOM",
+        "class_name": "Room"
+      },
+      {
+        "name": "OMEGLE_MATCHMAKER",
+        "class_name": "Matchmaker"
+      },
+      {
+        "name": "OMEGLE_ROOM",
+        "class_name": "Room"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["OmegleMatchmaker"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["OmegleRoom"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["Matchmaker", "Room"]
+    }
+  ]
+}

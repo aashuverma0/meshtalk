@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChitChat PRO — Secure Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="stylesheet" href="/css/policy-style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9136501192089035" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="policy-container">
+    <header class="policy-header">
+      <a href="/" class="brand-group">
+        <img src="/assets/icon.png" alt="ChitChat" class="brand-logo">
+        <div>
+          <div class="brand-name">chitchat</div>
+          <div class="brand-sub">Design by Rupesh Verma</div>
+        </div>
+      </a>
+      <a href="/" class="back-btn">← Back</a>
+    </header>
+
+    <div class="policy-card" style="max-width: 540px; margin: 0 auto;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.35); color: #C4B5FD; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 16px;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981;"></span>
+        256-BIT ENCRYPTED CHECKOUT
+      </div>
+
+      <h1 style="font-size: 26px; margin-bottom: 6px;">Upgrade to ChitChat PRO</h1>
+      <div class="last-updated" style="margin-bottom: 20px;">Instant digital activation for your device</div>
+
+      <!-- Plan Selection Cards -->
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+        <!-- Monthly -->
+        <div id="card-monthly" onclick="setPlan('monthly', 99, 'Monthly Plan')" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(124, 58, 237, 0.12); border: 1.5px solid #7C3AED; transition: all 0.2s;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div id="radio-monthly" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid #7C3AED; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 800; color: #FFF;">Monthly Plan</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Flexible · Cancel anytime</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 20px; font-weight: 900; color: #FFF;">₹99</div>
+            <div style="font-size: 11px; color: var(--text-sub);">/ month</div>
+          </div>
+        </div>
+
+        <!-- Annual (Best Value) -->
+        <div id="card-annual" onclick="setPlan('annual', 499, 'Annual Plan (Save 58%)')" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-card); transition: all 0.2s; position: relative;">
+          <div style="position: absolute; top: -9px; right: 16px; font-size: 9px; font-weight: 900; color: #000; background: #F59E0B; padding: 2px 8px; border-radius: 99px; letter-spacing: 0.5px;">SAVE 58%</div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div id="radio-annual" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border-card); display: flex; align-items: center; justify-content: center;">
+              <div id="dot-annual" style="width: 8px; height: 8px; border-radius: 50%; background: transparent;"></div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 800; color: #FFF;">Annual VIP</div>
+              <div style="font-size: 12px; color: var(--text-muted);">365 days unlimited access</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 20px; font-weight: 900; color: var(--amber);">₹499</div>
+            <div style="font-size: 11px; color: var(--text-sub);">₹41 / mo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pay CTA Button -->
+      <div>
+        <button id="payNowBtn" onclick="proceedToPayment()" style="width: 100%; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #FFF; font-size: 16px; font-weight: 900; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4); display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;">
+          <span id="btnText">Proceed to Pay · ₹99</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div style="margin-top: 18px; font-size: 11.5px; color: var(--text-sub); text-align: center; line-height: 1.6;">
+        🛡️ Supported methods: UPI (Google Pay, PhonePe, Paytm, BHIM), Cards & Netbanking.<br>
+        256-bit Bank-Grade Encryption · Instant Activation
+      </div>
+    </div>
+
+    <!-- Gateway Setup / Custom Link Modal (Only shown if links are not yet configured) -->
+    <div id="setupModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+      <div style="background: #12131A; border: 1px solid #7C3AED; border-radius: 20px; max-width: 480px; width: 100%; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.9); text-align: left;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <div style="font-size: 16px; font-weight: 800; color: #FFF;">Connect Instamojo Gateway</div>
+          <button onclick="closeSetupModal()" style="background: none; border: none; color: #94A3B8; font-size: 20px; cursor: pointer;">✕</button>
+        </div>
+        <p style="font-size: 13px; color: #94A3B8; margin-bottom: 16px; line-height: 1.5;">
+          Please enter your Instamojo Smart Link (e.g. <code style="color: #A78BFA;">https://imjo.in/xxxxxx</code>) or your Instamojo @username to open your live payment gateway:
+        </p>
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 11px; font-weight: 700; color: #CBD5E1; margin-bottom: 6px; text-transform: uppercase;">Payment Link or Username</label>
+          <input id="inputGatewayLink" type="text" placeholder="https://imjo.in/xxxxxx or @username" style="width: 100%; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(124,58,237,0.4); color: #FFF; font-size: 14px; box-sizing: border-box; outline: none;">
+        </div>
+        <button onclick="saveAndProceed()" style="width: 100%; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #FFF; font-weight: 800; font-size: 14px; border: none; cursor: pointer;">
+          Proceed to Payment Gateway →
+        </button>
+      </div>
+    </div>
+
+    <footer class="policy-footer">
+      © 2026 ChitChat · Design by Rupesh Verma · All transactions secured by RBI-authorized banking gateway
+    </footer>
+  </div>
+
+  <script>
+    // ============================================================================
+    // ⚙️ INSTAMOJO PAYMENT GATEWAY CONFIGURATION
+    // ============================================================================
+    // Paste your Instamojo payment links below:
+    // (Ensure your payment link's redirect URL is set to: https://chitchatpro.buzz/payment-success)
+    const PAYMENT_CONFIG = {
+      MONTHLY_LINK: 'https://dazto006.mojo.page/pro-plan-subscription-chitchat-pro',
+      ANNUAL_LINK: 'https://dazto006.mojo.page/pro-plan-subscription-chitchat-pro',
+      RETURN_URL: 'https://chitchatpro.buzz/payment-success'
+    };
+
+    let selectedPlan = 'monthly';
+    let selectedAmount = 99;
+
+    // Read URL query params (?plan=annual)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('plan') === 'annual') {
+      setPlan('annual', 499, 'Annual Plan');
+    }
+
+    function setPlan(id, amount, title) {
+      selectedPlan = id;
+      selectedAmount = amount;
+
+      const cardMonthly = document.getElementById('card-monthly');
+      const cardAnnual = document.getElementById('card-annual');
+      const radioMonthly = document.getElementById('radio-monthly');
+      const radioAnnual = document.getElementById('radio-annual');
+
+      if (id === 'monthly') {
+        cardMonthly.style.background = 'rgba(124, 58, 237, 0.12)';
+        cardMonthly.style.borderColor = '#7C3AED';
+        radioMonthly.innerHTML = '<div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>';
+        radioMonthly.style.borderColor = '#7C3AED';
+
+        cardAnnual.style.background = 'rgba(255, 255, 255, 0.02)';
+        cardAnnual.style.borderColor = 'var(--border-card)';
+        radioAnnual.innerHTML = '';
+        radioAnnual.style.borderColor = 'var(--border-card)';
+      } else {
+        cardAnnual.style.background = 'rgba(124, 58, 237, 0.12)';
+        cardAnnual.style.borderColor = '#7C3AED';
+        radioAnnual.innerHTML = '<div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>';
+        radioAnnual.style.borderColor = '#7C3AED';
+
+        cardMonthly.style.background = 'rgba(255, 255, 255, 0.02)';
+        cardMonthly.style.borderColor = 'var(--border-card)';
+        radioMonthly.innerHTML = '';
+        radioMonthly.style.borderColor = 'var(--border-card)';
+      }
+
+      document.getElementById('btnText').innerText = 'Proceed to Pay · ₹' + amount;
+    }
+
+    function openSetupModal() {
+      const modal = document.getElementById('setupModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeSetupModal() {
+      const modal = document.getElementById('setupModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function proceedToPayment() {
+      let targetUrl = '';
+      if (selectedPlan === 'annual' && PAYMENT_CONFIG.ANNUAL_LINK) {
+        targetUrl = PAYMENT_CONFIG.ANNUAL_LINK;
+      } else if (PAYMENT_CONFIG.MONTHLY_LINK) {
+        targetUrl = PAYMENT_CONFIG.MONTHLY_LINK;
+      }
+
+      // Check localStorage for saved link
+      if (!targetUrl) {
+        const saved = localStorage.getItem('instamojo_' + selectedPlan + '_link') || localStorage.getItem('instamojo_payment_link');
+        if (saved) {
+          targetUrl = saved;
+        }
+      }
+
+      if (targetUrl) {
+        if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+          targetUrl = 'https://www.instamojo.com/@' + targetUrl.replace('@', '') + '/';
+        }
+        window.location.href = targetUrl;
+        return;
+      }
+
+      // If no link is configured, NEVER bypass! Prompt for the link
+      openSetupModal();
+    }
+
+    function saveAndProceed() {
+      const input = document.getElementById('inputGatewayLink');
+      const val = (input ? input.value : '').trim();
+      if (!val) {
+        alert('Please enter your Instamojo payment link or username.');
+        return;
+      }
+      let link = val;
+      if (!link.startsWith('http://') && !link.startsWith('https://')) {
+        link = 'https://www.instamojo.com/@' + link.replace('@', '') + '/';
+      }
+      localStorage.setItem('instamojo_' + selectedPlan + '_link', link);
+      localStorage.setItem('instamojo_payment_link', link);
+      closeSetupModal();
+      window.location.href = link;
+    }
+  </script>
+</body>
+</html>

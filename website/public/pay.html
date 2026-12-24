@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChitChat PRO — Secure Checkout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="stylesheet" href="/css/policy-style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9136501192089035" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="policy-container">
+    <header class="policy-header">
+      <a href="/" class="brand-group">
+        <img src="/assets/icon.png" alt="ChitChat" class="brand-logo">
+        <div>
+          <div class="brand-name">chitchat</div>
+          <div class="brand-sub">Design by Rupesh Verma</div>
+        </div>
+      </a>
+      <a href="/" class="back-btn">← Back</a>
+    </header>
+
+    <div class="policy-card" style="max-width: 540px; margin: 0 auto;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.35); color: #C4B5FD; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 16px;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #10B981;"></span>
+        256-BIT ENCRYPTED CHECKOUT
+      </div>
+
+      <h1 style="font-size: 26px; margin-bottom: 6px;">Upgrade to ChitChat PRO</h1>
+      <div class="last-updated" style="margin-bottom: 20px;">Instant digital activation for your device</div>
+
+      <!-- User Identification Pill -->
+      <div id="userBadgeContainer" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card); border-radius: 12px; padding: 10px 14px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 12px; color: var(--text-sub);">
+          Account Device ID:
+          <span id="displayUserId" style="font-family: monospace; font-weight: 700; color: #A78BFA; margin-left: 6px;">Detecting...</span>
+        </div>
+        <span style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #10B981; padding: 2px 8px; border-radius: 99px; font-weight: 700;">Synced</span>
+      </div>
+
+      <!-- Plan Selection Cards -->
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+        <!-- Monthly -->
+        <div id="card-monthly" onclick="setPlan('monthly', 99, 'Monthly Plan')" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(124, 58, 237, 0.12); border: 1.5px solid #7C3AED; transition: all 0.2s;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div id="radio-monthly" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid #7C3AED; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 800; color: #FFF;">Monthly Plan</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Flexible · Cancel anytime</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 20px; font-weight: 900; color: #FFF;">₹99</div>
+            <div style="font-size: 11px; color: var(--text-sub);">/ month</div>
+          </div>
+        </div>
+
+        <!-- Annual (Best Value) -->
+        <div id="card-annual" onclick="setPlan('annual', 499, 'Annual Plan (Save 58%)')" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-card); transition: all 0.2s; position: relative;">
+          <div style="position: absolute; top: -9px; right: 16px; font-size: 9px; font-weight: 900; color: #000; background: #F59E0B; padding: 2px 8px; border-radius: 99px; letter-spacing: 0.5px;">SAVE 58%</div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div id="radio-annual" style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border-card); display: flex; align-items: center; justify-content: center;">
+              <div id="dot-annual" style="width: 8px; height: 8px; border-radius: 50%; background: transparent;"></div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 800; color: #FFF;">Annual VIP</div>
+              <div style="font-size: 12px; color: var(--text-muted);">365 days unlimited access</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 20px; font-weight: 900; color: var(--amber);">₹499</div>
+            <div style="font-size: 11px; color: var(--text-sub);">₹41 / mo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Buyer Details (For receipt) -->
+      <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-card); border-radius: 14px; padding: 14px; margin-bottom: 20px;">
+        <div style="font-size: 11px; font-weight: 800; color: #94A3B8; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">Customer Details (For Receipt)</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input id="inputBuyerName" type="text" placeholder="Your Name" style="flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-card); color: #FFF; font-size: 13px; outline: none;">
+          <input id="inputBuyerEmail" type="email" placeholder="Email Address" style="flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-card); color: #FFF; font-size: 13px; outline: none;">
+        </div>
+      </div>
+
+      <!-- Error Alert Box -->
+      <div id="errorAlert" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid #EF4444; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; color: #FCA5A5; font-size: 13px; text-align: left;">
+        <span id="errorMessage">Unable to initialize checkout.</span>
+      </div>
+
+      <!-- Pay CTA Button -->
+      <div>
+        <button id="payNowBtn" onclick="proceedToPayment()" style="width: 100%; padding: 16px; border-radius: 16px; background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #FFF; font-size: 16px; font-weight: 900; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4); display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s;">
+          <span id="btnText">Proceed to Pay · ₹99</span>
+          <span id="btnIcon">→</span>
+        </button>
+      </div>
+
+      <div style="margin-top: 18px; font-size: 11.5px; color: var(--text-sub); text-align: center; line-height: 1.6;">
+        🛡️ Supported methods: UPI (Google Pay, PhonePe, Paytm, BHIM), Cards & Netbanking.<br>
+        256-bit Bank-Grade Encryption · Instant Server Verification
+      </div>
+    </div>
+
+    <footer class="policy-footer">
+      © 2026 ChitChat · Design by Rupesh Verma · All transactions secured by RBI-authorized banking gateway
+    </footer>
+  </div>
+
+  <script>
+    // ============================================================================
+    // ⚙️ CHECKOUT STATE & INSTAMOJO PAYMENT REQUEST TRIGGER
+    // ============================================================================
+    let selectedPlan = 'monthly';
+    let selectedAmount = 99;
+    let userId = '';
+
+    // Read URL query params (?user_id=xyz&plan=annual)
+    const urlParams = new URLSearchParams(window.location.search);
+    userId = urlParams.get('user_id') || urlParams.get('deviceId') || localStorage.getItem('chitchat_user_id') || '';
+
+    if (!userId) {
+      // Auto-assign persistent web user ID if launched without one
+      userId = 'web_' + Math.random().toString(36).substring(2, 10);
+    }
+    localStorage.setItem('chitchat_user_id', userId);
+    document.getElementById('displayUserId').innerText = userId;
+
+    if (urlParams.get('plan') === 'annual' || urlParams.get('plan') === 'pro') {
+      setPlan(urlParams.get('plan') === 'annual' ? 'annual' : 'monthly', urlParams.get('plan') === 'annual' ? 499 : 99);
+    }
+
+    function setPlan(id, amount) {
+      selectedPlan = id;
+      selectedAmount = amount;
+
+      const cardMonthly = document.getElementById('card-monthly');
+      const cardAnnual = document.getElementById('card-annual');
+      const radioMonthly = document.getElementById('radio-monthly');
+      const radioAnnual = document.getElementById('radio-annual');
+
+      if (id === 'monthly') {
+        cardMonthly.style.background = 'rgba(124, 58, 237, 0.12)';
+        cardMonthly.style.borderColor = '#7C3AED';
+        radioMonthly.innerHTML = '<div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>';
+        radioMonthly.style.borderColor = '#7C3AED';
+
+        cardAnnual.style.background = 'rgba(255, 255, 255, 0.02)';
+        cardAnnual.style.borderColor = 'var(--border-card)';
+        radioAnnual.innerHTML = '';
+        radioAnnual.style.borderColor = 'var(--border-card)';
+      } else {
+        cardAnnual.style.background = 'rgba(124, 58, 237, 0.12)';
+        cardAnnual.style.borderColor = '#7C3AED';
+        radioAnnual.innerHTML = '<div style="width: 8px; height: 8px; border-radius: 50%; background: #7C3AED;"></div>';
+        radioAnnual.style.borderColor = '#7C3AED';
+
+        cardMonthly.style.background = 'rgba(255, 255, 255, 0.02)';
+        cardMonthly.style.borderColor = 'var(--border-card)';
+        radioMonthly.innerHTML = '';
+        radioMonthly.style.borderColor = 'var(--border-card)';
+      }
+
+      document.getElementById('btnText').innerText = 'Proceed to Pay · ₹' + amount;
+    }
+
+    function showError(msg) {
+      const alertBox = document.getElementById('errorAlert');
+      const errorMsg = document.getElementById('errorMessage');
+      if (alertBox && errorMsg) {
+        errorMsg.innerText = msg;
+        alertBox.style.display = 'block';
+      }
+    }
+
+    function hideError() {
+      const alertBox = document.getElementById('errorAlert');
+      if (alertBox) alertBox.style.display = 'none';
+    }
+
+    async function proceedToPayment() {
+      hideError();
+      const btn = document.getElementById('payNowBtn');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+
+      const buyerName = (document.getElementById('inputBuyerName').value || '').trim();
+      const email = (document.getElementById('inputBuyerEmail').value || '').trim();
+
+      // Set Loading State
+      btn.disabled = true;
+      btn.style.opacity = '0.75';
+      btnText.innerText = 'Connecting to Secure Gateway...';
+      btnIcon.innerText = '⏳';
+
+      try {
+        const res = await fetch('/api/create-instamojo-order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            user_id: userId,
+            plan: selectedPlan,
+            amount: selectedAmount,
+            buyer_name: buyerName,
+            email: email
+          })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success && data.payment_url) {
+          // Store order ID locally for recovery
+          sessionStorage.setItem('chitchat_last_order', data.payment_request_id);
+          sessionStorage.setItem('chitchat_last_user', userId);
+          localStorage.setItem('chitchat_user_id', userId);
+
+          // Redirect to Instamojo Gateway
+          window.location.href = data.payment_url;
+          return;
+        }
+
+        // Seamless fallback to Live Smart Link if REST API permission is not yet enabled on Instamojo account
+        const liveSmartLink = 'https://dazto006.mojo.page/pro-plan-subscription-chitchat-pro';
+        if (liveSmartLink) {
+          console.log('Redirecting to live Smart Link:', liveSmartLink);
+          sessionStorage.setItem('chitchat_last_user', userId);
+          localStorage.setItem('chitchat_user_id', userId);
+          window.location.href = liveSmartLink;
+          return;
+        }
+
+        throw new Error(data.error || 'Failed to generate payment link.');
+      } catch (err) {
+        console.warn('API error, falling back to direct Smart Link:', err.message);
+        const liveSmartLink = 'https://dazto006.mojo.page/pro-plan-subscription-chitchat-pro';
+        if (liveSmartLink) {
+          sessionStorage.setItem('chitchat_last_user', userId);
+          localStorage.setItem('chitchat_user_id', userId);
+          window.location.href = liveSmartLink;
+          return;
+        }
+
+        showError(err.message || 'Could not connect to payment gateway. Please try again.');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btnText.innerText = 'Proceed to Pay · ₹' + selectedAmount;
+        btnIcon.innerText = '→';
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "project": "ChitChat",
+  "branchName": "ralph/security-and-bug-fixes",
+  "description": "Fix security vulnerabilities and bugs in ChitChat mesh app (Encrypted room outbox leak, emergency panic shredder, cryptographic key derivation, payment error handling)",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Harden CryptoBox with PBKDF2 iterated key derivation",
+      "description": "As a user, I want password-locked room messages to be encrypted with multi-round key derivation and backward-compatible decryption so they cannot be easily brute-forced.",
+      "acceptanceCriteria": [
+        "CryptoBox uses 10,000 iterated SHA-256 rounds for key derivation with v2 prefix",
+        "CryptoBox supports backward-compatible decryption for existing enc:v1: payloads",
+        "CryptoBox fails safely without returning unencrypted plaintext on errors",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Implemented in lib/crypto_box.dart"
+    },
+    {
+      "id": "US-002",
+      "title": "Fix encrypted room outbox re-broadcast plaintext leak",
+      "description": "As a user in a password-locked room, I want queued offline messages to be encrypted when flushed after connecting to peers.",
+      "acceptanceCriteria": [
+        "In _flushOutboxNow(), check if message belongs to room and roomPasscode is set",
+        "Encrypt message body with CryptoBox.encrypt() before sending over mesh",
+        "Attach enc: true flag to envelope when encrypted",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Implemented in lib/mesh_service.dart"
+    },
+    {
+      "id": "US-003",
+      "title": "Fix emergency panic wipe to thoroughly shred SQLite tables and media",
+      "description": "As a privacy-focused user, I want the emergency panic wipe to delete all active database tables and all received, sent, and voice media files without leaving remnants.",
+      "acceptanceCriteria": [
+        "panicWipe() deletes from messages, known_peers, dm_consent, groups, group_members, and group_invites",
+        "panicWipe() deletes all files in received, sent, and voice directories",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Implemented in lib/db.dart"
+    },
+    {
+      "id": "US-004",
+      "title": "Prevent payment error/cancellation from activating Pro subscription",
+      "description": "As an app administrator, I want failed or cancelled Razorpay transactions to be rejected without granting Pro subscription access.",
+      "acceptanceCriteria": [
+        "PaymentFailureResponse sets _processing to false and shows failure notification",
+        "Pro subscription is not activated on payment errors or cancellations",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Implemented in lib/screens/pro_paywall.dart"
+    }
+  ]
+}

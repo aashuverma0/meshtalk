@@ -1,0 +1,26 @@
+{
+  "name": "chitchat-ios-pwa",
+  "version": "1.0.0",
+  "description": "ChitChat - Offline P2P Mesh Messenger for iPhone (iOS PWA)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  },
+  "keywords": [
+    "chitchat",
+    "ios",
+    "pwa",
+    "mesh",
+    "offline",
+    "p2p",
+    "zero-internet"
+  ],
+  "author": "Rupesh Verma",
+  "license": "MIT"
+}

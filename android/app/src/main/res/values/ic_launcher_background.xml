@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app's own night background so the icon and the first
+         screen feel like the same object. -->
+    <color name="ic_launcher_background">#070A1E</color>
+</resources>

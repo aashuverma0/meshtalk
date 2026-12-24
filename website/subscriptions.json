@@ -1,0 +1,40 @@
+{
+  "orders": {},
+  "subscriptions": {
+    "test_device_1": {
+      "userId": "test_device_1",
+      "isPro": true,
+      "plan": "monthly",
+      "amount": 99,
+      "paymentId": "MOJO_LIVE_DEMO_9988",
+      "paymentRequestId": "req_demo_100",
+      "proSince": 1788444800270,
+      "expiryDate": 1791036800270,
+      "expiryDateIso": "2026-10-03T14:13:20.270Z",
+      "buyerEmail": "demo@chitchatpro.buzz",
+      "status": "Credit",
+      "updatedAt": 1788444800270
+    }
+  },
+  "transactions": [
+    {
+      "event": "payment_success",
+      "userId": "test_device_1",
+      "paymentId": "MOJO_LIVE_DEMO_9988",
+      "paymentRequestId": "req_demo_100",
+      "amount": "99.00",
+      "plan": "monthly",
+      "timestamp": 1788444800270,
+      "raw": {
+        "payment_id": "MOJO_LIVE_DEMO_9988",
+        "payment_request_id": "req_demo_100",
+        "status": "Credit",
+        "amount": "99.00",
+        "buyer": "demo@chitchatpro.buzz",
+        "currency": "INR",
+        "purpose": "Chitchat Pro Subscription - test_device_1",
+        "mac": "408d89b8ce71909afb0729e879c49246cdb4a764"
+      }
+    }
+  ]
+}
